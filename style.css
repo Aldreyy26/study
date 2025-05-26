@@ -1,0 +1,676 @@
+/* Reset default margin and padding */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body and general layout */
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f4f7fc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Background image */
+.background-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('design.webp'); /* Change to your background image */
+    background-size: cover;
+    background-position: center;
+    filter: blur(8px); /* Blur effect for background */
+    z-index: -1; /* Keeps the image behind the form */
+}
+
+/* Form container */
+.form {
+    background-color: rgba(0, 128, 0, 0.5); /* Slight green tint with transparency */
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 450px;
+    text-align: center;
+    animation: fadeIn 1s ease-out;
+}
+
+/* Heading with lively font and animation */
+h1 {
+    font-size: 28px;
+    color: #fff;
+    margin-bottom: 20px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: bold;
+    animation: slideIn 1s ease-out;
+}
+
+/* Label and input fields */
+label {
+    font-size: 16px;
+    color: #fff;
+    margin-bottom: 5px;
+    display: block;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    background-color: #f9f9f9;
+    transition: all 0.3s ease;
+    font-family: 'Roboto', sans-serif; /* Lively font for input fields */
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+select:focus {
+    outline: none;
+    border-color: #4CAF50;
+    background-color: #fff;
+}
+
+/* Type-specific icon containers */
+.type1, .type2, .type3 {
+    position: relative;
+}
+
+.type1 i, .type2 i, .type3 i {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    color: #999;
+    font-size: 18px;
+}
+
+/* Account type dropdown */
+.account {
+    margin-bottom: 20px;
+}
+
+/* Button container */
+.button1 {
+    margin-top: 20px;
+}
+
+input[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    font-family: 'Poppins', sans-serif;
+}
+
+input[type="submit"]:hover {
+    background-color: #0ea016; /* Darker green on hover */
+}
+
+/* Animation for text and form */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+    .form {
+        padding: 20px;
+        max-width: 90%;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    input[type="submit"] {
+        font-size: 14px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .form {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+
+    input[type="submit"] {
+        font-size: 14px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Global Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body Style */
+body {
+    font-family: 'Roboto', sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background-color: #f4f4f9;
+}
+
+/* Background Image with Blur Effect */
+.background-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('design.webp');
+    background-size: cover;
+    background-position: center;
+    filter: blur(10px); /* Blur effect for the background */
+    z-index: -1; /* Ensure the background is behind the form */
+}
+
+/* Login Form Container */
+.login-container {
+    background-color: rgba(255, 255, 255, 0.8); /* Transparent white */
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    padding: 40px;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+/* Title Styling */
+h1 {
+    margin-bottom: 20px;
+    color: #333;
+    font-size: 24px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Error Message Styling */
+.error-message {
+    color: #d9534f; /* Red color for error */
+    font-size: 14px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: bold;
+    background-color: #f8d7da; /* Light red background */
+    padding: 10px;
+    border-radius: 5px;
+    margin-top: 10px;
+}
+
+/* Input Group Styling */
+.input-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    margin-top: 5px;
+    transition: border-color 0.3s ease;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #4CAF50; /* Green border on focus */
+    background-color: #e9f7e6; /* Light green background on focus */
+}
+
+/* Submit Button Styling */
+.button-group input[type="submit"] {
+    width: 100%;
+    padding: 14px;
+    background-color: #4CAF50; /* Green button */
+    border: none;
+    color: white;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.button-group input[type="submit"]:hover {
+    background-color: #45a049; /* Darker green on hover */
+}
+
+/* Responsive Design for Smaller Screens */
+@media (max-width: 600px) {
+    .login-container {
+        padding: 20px;
+        width: 90%;
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Global Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body Style */
+body {
+    font-family: 'Roboto', sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background-color: #f4f4f9;
+}
+
+/* Background Image with Blur Effect */
+.background-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('design.webp');
+    background-size: cover;
+    background-position: center;
+    filter: blur(10px); /* Add blur effect to the background */
+    z-index: -1; /* Ensure the background is behind the content */
+}
+
+/* Home Page Container */
+.home-container {
+    background-color: rgba(255, 255, 255, 0.9); /* White background with slight transparency */
+    border-radius: 8px;
+    padding: 40px;
+    width: 80%;
+    max-width: 600px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Welcome Message */
+.welcome-message h2 {
+    font-size: 28px;
+    color: #333;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.welcome-message p {
+    font-size: 18px;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+/* Logout Button */
+.button-container {
+    margin-top: 30px;
+}
+
+.logout-btn {
+    display: inline-block;
+    padding: 14px 28px;
+    background-color: #4CAF50; /* Green button */
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.logout-btn:hover {
+    background-color: #45a049; /* Darker green on hover */
+}
+
+/* Responsive Design for Smaller Screens */
+@media (max-width: 600px) {
+    .home-container {
+        padding: 20px;
+        width: 90%;
+    }
+
+    .welcome-message h2 {
+        font-size: 24px;
+    }
+
+    .welcome-message p {
+        font-size: 16px;
+    }
+}
+
+
+
+
+
+
+
+
+/* Already Have an Account Section */
+.already-have-account {
+    margin-top: 20px;
+    font-size: 16px;
+    color: #666; /* Light gray color */
+    font-weight: 500;
+}
+
+/* Style for the link inside the "Already have an account?" section */
+.already-have-account a {
+    color: #4CAF50; /* Green color for the link */
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease; /* Smooth transition for color change */
+}
+
+/* Hover effect for the link */
+.already-have-account a:hover {
+    color: #45a049; /* Darker green when hovered */
+    text-decoration: underline; /* Underline on hover for better interaction */
+}
+
+
+
+
+
+
+/*homepage*/    
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Background Image */
+.background-image {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+    filter: blur(5px);
+    opacity: 0.8;
+}
+
+/* Home Container */
+.home-container {
+    max-width: 600px;
+    margin: 100px auto;
+    background: rgba(255, 255, 255, 0.85);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    text-align: center;
+}
+
+/* Welcome Message */
+.welcome-message h2 {
+    font-size: 28px;
+    margin-bottom: 10px;
+    color: #2d2d2d;
+}
+
+.welcome-message p {
+    font-size: 16px;
+    margin-bottom: 20px;
+    color: #444;
+}
+
+/* Buttons */
+.button-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.button-container a {
+    padding: 12px 20px;
+    text-decoration: none;
+    background-color: #000000;
+    color: white;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.button-container a:hover {
+    background-color: #005fa3;
+    transform: scale(1.05);
+}
+
+
+/* Logout Button - Different Color */
+.button-container a.logout {
+    background-color: #f1534d;
+}
+
+.button-container a.logout:hover {
+    background-color: #e72421;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Flashcard Container */
+.flashcard-container {
+    max-width: 800px;
+    margin: 100px auto;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    text-align: center;
+}
+
+.flashcard-container h2 {
+    font-size: 30px;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+/* Flashcards Grid */
+.flashcards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+/* Individual Flashcard */
+.flashcard {
+    background-color: #f0f8ff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.flashcard:hover {
+    transform: scale(1.05);
+}
+
+.question {
+    font-weight: bold;
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: #005fa3;
+}
+
+.answer {
+    font-size: 16px;
+    color: #333;
+}
+
+/* Back Button */
+.back-btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 10px 20px;
+    background-color: #444;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.back-btn:hover {
+    background-color: #222;
+}
+
+
+
+
+/* Notes Section */
+.notes-list {
+    margin-top: 40px;
+    background-color: rgba(255, 255, 255, 0.7); /* Slight transparency */
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.notes-list h3 {
+    font-size: 24px;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.note {
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.note h4 {
+    font-size: 20px;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.note p {
+    font-size: 16px;
+    color: #555;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
