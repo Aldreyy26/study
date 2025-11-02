@@ -1,0 +1,104 @@
+<app-navbar></app-navbar>
+
+<div class="dashboard-container">
+  <div class="dashboard-header">
+    <h1>Welcome, {{ studentName }}!</h1>
+    <p>Track your clearance status across all departments</p>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading-container" *ngIf="isLoading">
+    <div class="spinner"></div>
+    <p>Loading your clearances...</p>
+  </div>
+
+  <!-- Clearances Grid -->
+  <div class="clearances-section" *ngIf="!isLoading && clearances.length > 0">
+    <div *ngFor="let clearance of clearances" class="clearance-card">
+      <!-- Card Header -->
+      <div class="card-header">
+        <div class="card-title">
+          <h3>{{ clearance.semester }}</h3>
+          <span class="academic-year">{{ clearance.academicYear }}</span>
+        </div>
+        <span class="status-badge" [ngClass]="getStatusClass(clearance.overallStatus)">
+          {{ getStatusIcon(clearance.overallStatus) }} {{ clearance.overallStatus }}
+        </span>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="progress-section">
+        <div class="progress-bar">
+          <div
+            class="progress-fill"
+            [style.width.%]="getProgress(clearance)"
+            [ngClass]="{
+              'progress-complete': getProgress(clearance) === 100,
+              'progress-partial': getProgress(clearance) > 0 && getProgress(clearance) < 100
+            }"
+          ></div>
+        </div>
+        <p class="progress-text">
+          {{ getProgress(clearance) }}% Complete
+          ({{ clearance.clearanceItems.filter(item => item.status === 'APPROVED').length }}/{{
+            clearance.clearanceItems.length
+          }})
+        </p>
+      </div>
+
+      <!-- Clearance Items -->
+      <div class="clearance-items">
+        <div *ngFor="let item of clearance.clearanceItems" class="clearance-item">
+          <div class="item-info">
+            <span class="item-icon">{{ getStatusIcon(item.status) }}</span>
+            <span class="item-name">{{ getTypeDisplayName(item.type) }}</span>
+          </div>
+          <span class="item-status" [ngClass]="getStatusClass(item.status)">
+            {{ item.status }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Card Actions -->
+      <div class="card-actions">
+        <button class="btn-view-details" (click)="viewDetails(clearance.id)">
+          View Details
+        </button>
+        <button
+          class="btn-secondary"
+          *ngIf="clearance.overallStatus === 'APPROVED'"
+        >
+          Download Certificate
+        </button>
+      </div>
+
+      <!-- Submission Info -->
+      <div class="card-footer">
+        <small>Submitted: {{ clearance.submittedAt | date : 'medium' }}</small>
+        <small *ngIf="clearance.completedAt">
+          Completed: {{ clearance.completedAt | date : 'medium' }}
+        </small>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-state" *ngIf="!isLoading && clearances.length === 0">
+    <div class="empty-icon">📋</div>
+    <h2>No Clearance Requests Yet</h2>
+    <p>You haven't submitted any clearance requests. Start by submitting your first request.</p>
+    <button class="btn-primary" (click)="submitNewClearance()">
+      Submit Clearance Request
+    </button>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="quick-actions" *ngIf="!isLoading && clearances.length > 0">
+    <button class="btn-primary" (click)="submitNewClearance()">
+      Submit New Clearance
+    </button>
+    <button class="btn-secondary" (click)="router.navigate(['/student/history'])">
+      View History
+    </button>
+  </div>
+</div>

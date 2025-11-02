@@ -1,0 +1,82 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <div class="auth-header">
+      <h1>🎓 Clearvance</h1>
+      <h2>Welcome Back</h2>
+      <p>Sign in to your account to continue</p>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="auth-form">
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input
+          type="email"
+          id="email"
+          formControlName="email"
+          class="form-control"
+          [class.is-invalid]="isFieldInvalid('email')"
+          placeholder="Enter your email"
+        />
+        <div class="error-message" *ngIf="isFieldInvalid('email')">
+          {{ getFieldError('email') }}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          formControlName="password"
+          class="form-control"
+          [class.is-invalid]="isFieldInvalid('password')"
+          placeholder="Enter your password"
+        />
+        <div class="error-message" *ngIf="isFieldInvalid('password')">
+          {{ getFieldError('password') }}
+        </div>
+      </div>
+
+      <div class="form-group form-check">
+        <input
+          type="checkbox"
+          id="rememberMe"
+          formControlName="rememberMe"
+          class="form-check-input"
+        />
+        <label for="rememberMe" class="form-check-label">Remember me</label>
+      </div>
+
+      <div class="error-alert" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+
+      <button
+        type="submit"
+        class="btn-primary btn-block"
+        [disabled]="isLoading"
+      >
+        <span *ngIf="!isLoading">Sign In</span>
+        <span *ngIf="isLoading">Signing in...</span>
+      </button>
+
+      <div class="auth-footer">
+        <p>Don't have an account? <a routerLink="/auth/register">Sign up</a></p>
+        <p><a routerLink="/auth/forgot-password">Forgot password?</a></p>
+      </div>
+
+      <div class="demo-accounts">
+        <h3>Demo Accounts</h3>
+        <p class="demo-info">Use these emails to test different roles (any password works):</p>
+        <ul>
+          <li><strong>student@test.com</strong> - Student Dashboard</li>
+          <li><strong>elites@test.com</strong> - Elites Org Dashboard</li>
+          <li><strong>adviser@test.com</strong> - Adviser Dashboard</li>
+          <li><strong>council@test.com</strong> - Student Council Dashboard</li>
+          <li><strong>coordinator@test.com</strong> - Coordinator Dashboard</li>
+          <li><strong>dean@test.com</strong> - Dean Dashboard</li>
+        </ul>
+      </div>
+    </form>
+  </div>
+</div>
